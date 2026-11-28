@@ -318,6 +318,7 @@ func jenk(jenk_url   string ) {
 
 fmt.Println (  jenk_url + ":" + strings.Join(users, ",") + ":" + strings.Join(passwords, ","))
  
+os.Exit(0) //exit to teste
 
 
 

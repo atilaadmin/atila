@@ -55,7 +55,7 @@ html(  url  )
 
 
 		if err != nil {
-			fmt.Println("conexão encerrada:", err)
+//			fmt.Println("conexão encerrada:", err)
 			break
 
 

@@ -23,7 +23,7 @@ cli := http.Client{}
 req , err_get := cli.Get(  url )
 
 
-fmt.Println(err_get)
+//fmt.Println(err_get)
 
 if err_get != nil { return }
 
