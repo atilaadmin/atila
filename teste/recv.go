@@ -4,6 +4,8 @@ import (
 
 
 	
+
+"io/ioutil"
 "fmt"
 "net"
 "os"
@@ -26,8 +28,22 @@ ip = strings.TrimSpace(ip)
 ip = strings.Replace(ip, "\n", "", 64)
 ip = strings.Replace(ip, "\x00", "", 64)
 
+ptr , err_op := os.Open("/tmp/port_zmap.txt") //read port by zmap
+ 
+if err_op != nil { fmt.Println(" file port not found in tmp dir") ; return }
 
-url := "http://" + ip
+p , err_rd := ioutil.ReadAll(ptr)
+
+
+if err_rd != nil { return }
+
+port := string(p)
+
+port = strings.TrimSpace(port)
+port = strings.Replace(port, "\n", "", 16)
+
+
+url := "http://" + ip + ":" + port
 
 //fmt.Println(url)
 
