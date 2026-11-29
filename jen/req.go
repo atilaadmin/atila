@@ -40,6 +40,9 @@ if strings.Contains(resp_str , "/script"){
 
 fmt.Println("react detected")
 
+cve_2025_55182( url )
+
+ 
 
 }}}
 

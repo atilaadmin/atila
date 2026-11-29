@@ -28,5 +28,4 @@ files = {
 
 headers = {"Next-Action": "x"}
 res = requests.post(BASE_URL, files=files, headers=headers, timeout=10)
-print(res.status_code)
-print(res.text)
+
