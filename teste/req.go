@@ -5,7 +5,8 @@ package main
 
 import (
 
-"strings"
+//"time"
+//"strings"
 "net/http"
 "io/ioutil"
 "fmt"
@@ -33,15 +34,8 @@ if err_rd  !=  nil { return}
 
 resp_str := string(resp)
 
-if strings.Contains(resp_str , "/login?from=%2F") {
-if strings.Contains(resp_str, "/script") {
+fmt.Println(resp_str)
 
-
-fmt.Println("jenkins detected")
-
-jenk(url)
-
-}}
 
 
 

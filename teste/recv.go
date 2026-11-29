@@ -5,6 +5,7 @@ import (
 
 	
 
+"time"
 "io/ioutil"
 "fmt"
 "net"
@@ -14,6 +15,7 @@ import (
 )
 
 func handleConn(conn net.Conn) {
+
 	defer conn.Close()
 
 	buf := make([]byte, 32)
@@ -21,35 +23,35 @@ func handleConn(conn net.Conn) {
 		_, err := conn.Read(buf)
 
 
-
 ip := string(buf)
 
 ip = strings.TrimSpace(ip)
-ip = strings.Replace(ip, "\n", "", 64)
-ip = strings.Replace(ip, "\x00", "", 64)
+ip = strings.Replace(ip, "\n", "", 32)
+ip = strings.Replace(ip, "\x00", "", 32)
 
-ptr , err_op := os.Open("/tmp/port_zmap.txt") //read port by zmap
+ptr , err_op := os.Open("/tmp/port.txt") //read port by zmap
  
 if err_op != nil { fmt.Println(" file port not found in tmp dir") ; return }
 
+defer ptr.Close()
+
 p , err_rd := ioutil.ReadAll(ptr)
 
-
 if err_rd != nil { return }
-
 port := string(p)
 
 port = strings.TrimSpace(port)
-port = strings.Replace(port, "\n", "", 16)
-
+port = strings.Replace(port, "\n", "", 32)
 
 url := "http://" + ip + ":" + port
 
 //fmt.Println(url)
 
-html(  url  )
+go html(  url  )
+ 
 
 
+time.Sleep(100   * time.Millisecond) //evite killed by kernel
 
 
 
@@ -70,6 +72,7 @@ html(  url  )
 }
 
 func main() {
+
 	ln, err := net.Listen("tcp", ":3333")
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "erro ao escutar:", err)
@@ -78,6 +81,11 @@ func main() {
 	defer ln.Close()
 
 	fmt.Println("escutando na porta 3333...")
+
+
+on_zmap()  //executa o zmap
+
+
 
 	for {
 		conn, err := ln.Accept()
