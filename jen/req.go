@@ -42,7 +42,19 @@ fmt.Println("react detected")
 
 cve_2025_55182( url )
 
- 
+}}}
+
+
+if strings.Contains(resp_str, "GitLab") {
+if strings.Contains(resp_str , "<title>" ) {
+if strings.Contains(resp_str, "/script"){
+//detect gitlab
+
+fmt.Println("gitlab detected")
+
+cve_2021_22205(url)
+
+
 
 }}}
 
@@ -50,9 +62,10 @@ cve_2025_55182( url )
 
 
 
-
-
-
-
-
 }
+
+
+
+
+
+
