@@ -59,6 +59,19 @@ cve_2021_22205(url)
 
 
 
+if strings.Contains(resp_str, "Gitea") {
+if strings.Contains(resp_str , "/assets/js/index"){
+//detect gitea
+
+fmt.Println("gitea detected")
+
+gitea(url)
+
+
+}}
+
+
+
 
 
 

