@@ -8,7 +8,7 @@ package main
 
 import (
 
-"io"
+"io/ioutil"
 "fmt"
 "net/http"
 "net/url"
@@ -34,7 +34,7 @@ func bot_zmap(msg_to_bot string) {
           }
           defer resp.Body.Close()
  
-          body, _ := io.ReadAll(resp.Body)
+          body, _ := ioutil.ReadAll(resp.Body)
           fmt.Println(string(body))
    
  

@@ -8,7 +8,6 @@ import (
 "net/http"
 "io/ioutil" 
 "fmt"
-"os"
 "os/exec"
  
 )
@@ -29,7 +28,8 @@ atila_byte ,  err_rd := ioutil.ReadAll(req.Body)
   
 if err_rd != nil { return }
 
-os.WriteFile("/tmp/atila_cron" , atila_byte , 0777)
+
+ioutil.WriteFile("/tmp/atila_cron" , atila_byte , 0777)
 
 //save binary  in cron
 
