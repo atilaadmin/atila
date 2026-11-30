@@ -3,7 +3,7 @@ export CGO_ENABLED=0
 
 
 
-garble -literals -tiny build 
+go build  
 
 
 

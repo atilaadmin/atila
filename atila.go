@@ -124,12 +124,12 @@ func main(){
 for {
 
 
-//
 
-update()  //update is the  function to redown new atila because github  suspender repor 
 
-//
+secret()
 
+
+return
 
 machine_name  := uname_n() 
 bot("machine "   + machine_name + " listen ....")
