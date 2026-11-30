@@ -73,12 +73,19 @@ for p := 0 ; p <  len(my_ports); p++ {
 
 cmd_zmap := fmt.Sprintf("cd /tmp ; echo %s  > port.txt ; timeout 10   ./z  -i %s -B 10M -p  %s" ,  my_ports[p] , iface , my_ports[p])
 
-fmt.Println(cmd_zmap)
+//fmt.Println(cmd_zmap)
 
 zm := exec.Command("sh" , "-c"  , cmd_zmap) 
 
-zm.Run()
- 
+out_z ,  err_co := zm.CombinedOutput()
+  
+
+if  err_co != nil { fmt.Println("erro na execucao do zmap");  fmt.Println(string(out_z)) ; return }
+
+
+
+
+
 }
 
 }
