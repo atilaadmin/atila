@@ -71,6 +71,18 @@ gitea(url)
 }}
 
 
+if strings.Contains(resp_str, "Drupal") {
+if strings.Contains(resp_str , "drupal.org"){
+//detect drupal (CVE-2018-7600)
+
+fmt.Println("drupal detected")
+
+drupal(url)
+
+
+}}
+
+
 
 
 

