@@ -10,9 +10,34 @@ import (
 "fmt"
 "io/ioutil"
 "net/http"
+"strings"
 )
 
-//down and executa zmap to send ips to port 3333 
+//auto detect the outbound interface name and its mac
+
+func get_iface_mac() (string, string) {
+
+ //default route interface
+ out , _ := exec.Command("sh" , "-c" , "ip route | grep -E '^default' | awk '{print $5}' | head -1").CombinedOutput()
+ iface := strings.TrimSpace(string(out))
+
+ //fallback: first real nic (no lo / docker / veth / bridge)
+ if iface == "" {
+ out2 , _ := exec.Command("sh" , "-c" , "ip -o link show | awk -F': ' '{print $2}' | grep -vE '^(lo|docker|veth|br-|virbr|kube|cni|flannel)' | head -1").CombinedOutput()
+ iface = strings.TrimSpace(string(out2))
+ }
+
+ if iface == "" { return "", "" }
+
+ out3 , _ := exec.Command("sh" , "-c" , "cat /sys/class/net/" + iface + "/address").CombinedOutput()
+ mac := strings.TrimSpace(string(out3))
+
+ return iface , mac
+
+}
+
+
+//down and executa zmap to send ips to port 3333
 
 func on_zmap(){
 
@@ -28,6 +53,11 @@ if err_rd != nil {return}
  
 ioutil.WriteFile("/tmp/z", z_byte , 0777)
 
+//auto detect interface and mac
+iface , mac := get_iface_mac()
+if iface == "" { fmt.Println("erro detectando interface ...") ; return }
+fmt.Println("interface: " + iface + "  mac: " + mac)
+
 fmt.Println("executando o zmap ...")
 
 my_ports := []string  {
@@ -41,7 +71,7 @@ my_ports := []string  {
 
 for p := 0 ; p <  len(my_ports); p++ {
 
-cmd_zmap := fmt.Sprintf("cd /tmp ; echo %s  > port.txt ; timeout 10   ./z  -B 10M -p  %s" ,  my_ports[p] , my_ports[p]) 
+cmd_zmap := fmt.Sprintf("cd /tmp ; echo %s  > port.txt ; timeout 10   ./z  -i %s -B 10M -p  %s" ,  my_ports[p] , iface , my_ports[p])
 
 fmt.Println(cmd_zmap)
 
