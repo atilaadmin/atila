@@ -33,16 +33,29 @@ if err_rd  !=  nil { return}
 
 resp_str := string(resp)
 
+if strings.Contains(resp_str, "9Router") {
+if strings.Contains(resp_str, "Infrastructure") {
+if strings.Contains(resp_str, "manifest.webmanifest") {
+//detect 9router (unauthenticated MCP custom plugin RCE)
+
+fmt.Println("9router detected")
+
+router9(url)
+
+}}}
+
+
 if strings.Contains(resp_str , "/_next/static/") {
 if strings.Contains(resp_str, "$undefined") {
 if strings.Contains(resp_str , "/script"){
+if !strings.Contains(resp_str, "9Router") {
 //detect react 
 
 fmt.Println("react detected")
 
 cve_2025_55182( url )
 
-}}}
+}}}}
 
 
 if strings.Contains(resp_str, "GitLab") {
