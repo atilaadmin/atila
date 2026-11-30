@@ -47,11 +47,12 @@ func main(){
 for {
 
 
-secret() //get secrets
+
+sh()  //execute all scrips 
 
 
 
-miner()
+
 
 
 
