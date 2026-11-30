@@ -32,10 +32,9 @@ fmt.Println("executando o zmap ...")
 
 my_ports := []string  {
 
-"8080" , 
-"80", 
+"8080" ,
+"80",
 "3000",
-"2087",
 
 }
 
