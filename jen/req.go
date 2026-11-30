@@ -55,10 +55,24 @@ fmt.Println("gitlab detected")
 cve_2021_22205(url)
 
 
-
 }}}
 
 
+if strings.Contains(resp_str , "WHM") {
+if strings.Contains(resp_str, "<title>") {
+if strings.Contains(resp_str, "cpanel"){
+if strings.Contains(resp_str, "login") {
+//detect  cpanel  whm
+//cve not tested  por me
+fmt.Println("cpanel detected")
+
+
+
+cpanel(url)
+
+
+
+}}}}
 
 
 

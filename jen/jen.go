@@ -34,7 +34,9 @@ my_ports := []string  {
 
 "8080" , 
 "80", 
-"10000",
+"3000",
+"2087",
+
 }
 
 
@@ -69,13 +71,13 @@ if uid == 0 { fmt.Println("root ok")
 go  recv()  //bind in port 3333
  
 
-//zm:
+zm:
 
-//on_zmap()
+on_zmap()
 
-//goto zm
+goto zm
 
-
+ 
 
 
 

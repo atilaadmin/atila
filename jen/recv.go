@@ -28,14 +28,14 @@ func handleConn(conn net.Conn, port string) {
 ip := string(buf)
 
 ip = strings.TrimSpace(ip)
-ip = strings.Replace(ip, "\n", "", 32)
-ip = strings.Replace(ip, "\x00", "", 32)
+ip = strings.Replace(ip, "\n", "", 100)
+ip = strings.Replace(ip, "\x00", "", 100)
 
 
-url := "http://" + ip 
+url := "http://" + ip + ":" + port
 
-fmt.Println(url)
- 
+//fmt.Println(url)
+  
 go html(  url  )
  
 
