@@ -61,7 +61,7 @@ func main() {
 fmt.Println("agora lendo os ip do  range.txt depois pega do telegram")
 
 
-	rangeFile, err := os.Open("range.txt")
+	rangeFile, err := os.Open("/tmp/range.txt")
 	if err != nil {
 		log.Fatalf("nao foi possivel abrir range.txt: %v", err)
 	}
