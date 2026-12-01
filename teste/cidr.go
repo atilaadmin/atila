@@ -1,0 +1,185 @@
+package main
+
+import (
+	"bufio"
+	"flag"
+	"fmt"
+	"log"
+	"net"
+	"os"
+	"strconv"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"syscall"
+	"time"
+
+	"github.com/projectdiscovery/mapcidr"
+)
+
+func main() {
+	port := flag.Int("port", 3000, "porta TCP a testar")
+	concurrency := flag.Int("c", 2000, "conexoes simultaneas (workers)")
+	timeout := flag.Duration("timeout", 500*time.Millisecond, "timeout por conexao")
+	rate := flag.Int("rate", 2000, "IPs por segundo (0 = sem limite)")
+	flag.Parse()
+
+	if *concurrency < 1 {
+		*concurrency = 1
+	}
+
+	rangeFile, err := os.Open("range.txt")
+	if err != nil {
+		log.Fatalf("nao foi possivel abrir range.txt: %v", err)
+	}
+	defer rangeFile.Close()
+
+	existing := make(map[string]struct{})
+	if data, err := os.ReadFile("ips"); err == nil {
+		for _, ln := range strings.Split(string(data), "\n") {
+			ln = strings.TrimSpace(ln)
+			if ln != "" {
+				existing[ln] = struct{}{}
+			}
+		}
+	}
+
+	ipsFile, err := os.OpenFile("ips", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
+	if err != nil {
+		log.Fatalf("nao foi possivel abrir ips: %v", err)
+	}
+
+	portStr := strconv.Itoa(*port)
+
+	dialer := &net.Dialer{
+		Timeout:   *timeout,
+		KeepAlive: -1,
+		Control: func(_, _ string, c syscall.RawConn) error {
+			var serr error
+			if err := c.Control(func(fd uintptr) {
+				// RST ao fechar: evita acumular conexoes em TIME_WAIT.
+				serr = syscall.SetsockoptLinger(int(fd), syscall.SOL_SOCKET, syscall.SO_LINGER,
+					&syscall.Linger{Onoff: 1, Linger: 0})
+			}); err != nil {
+				return err
+			}
+			return serr
+		},
+	}
+
+	jobs := make(chan string, *concurrency*2)
+	results := make(chan string, 8192)
+
+	var (
+		wg      sync.WaitGroup
+		scanned atomic.Int64
+		opened  atomic.Int64
+	)
+
+	start := time.Now()
+
+	// Unico goroutine que escreve resultado: evita lock entre milhares de workers.
+	writerDone := make(chan struct{})
+	go func() {
+		defer close(writerDone)
+		w := bufio.NewWriterSize(ipsFile, 64*1024)
+		for ip := range results {
+			target := net.JoinHostPort(ip, portStr)
+			if _, ok := existing[target]; ok {
+				continue
+			}
+			existing[target] = struct{}{}
+			fmt.Printf("port %d open  %s\n", *port, ip)
+			w.WriteString(target)
+			w.WriteByte('\n')
+			w.Flush()
+		}
+		w.Flush()
+		ipsFile.Close()
+	}()
+
+	// Progresso em stderr (nao interfere no stdout dos resultados).
+	done := make(chan struct{})
+	go func() {
+		ticker := time.NewTicker(time.Second)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-done:
+				return
+			case <-ticker.C:
+				fmt.Fprintf(os.Stderr, "\r%d testados | %d abertos | %s",
+					scanned.Load(), opened.Load(), time.Since(start).Round(time.Millisecond))
+			}
+		}
+	}()
+
+	for i := 0; i < *concurrency; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for ip := range jobs {
+				scanned.Add(1)
+				conn, err := dialer.Dial("tcp", net.JoinHostPort(ip, portStr))
+				if err == nil {
+					conn.Close()
+					opened.Add(1)
+					results <- ip
+				}
+			}
+		}()
+	}
+
+	var sent int64
+	paceStart := time.Now()
+
+	scanner := bufio.NewScanner(rangeFile)
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		ch, err := mapcidr.IPAddressesAsStream(normalizeTarget(line))
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "\rlinha invalida %q: %v\n", line, err)
+			continue
+		}
+		for ip := range ch {
+			if *rate > 0 {
+				target := paceStart.Add(time.Duration(sent) * time.Second / time.Duration(*rate))
+				if d := time.Until(target); d > 0 {
+					time.Sleep(d)
+				}
+				sent++
+			}
+			jobs <- ip
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		log.Printf("erro lendo range.txt: %v", err)
+	}
+	close(jobs)
+	wg.Wait()
+	close(results)
+	<-writerDone
+	close(done)
+
+	fmt.Fprintf(os.Stderr, "\n%d IPs testados, %d abertos em %s\n",
+		scanned.Load(), opened.Load(), time.Since(start).Round(time.Millisecond))
+	fmt.Fprintf(os.Stderr, "IPs abertos salvos em ips (formato IP:PORTA)\n")
+}
+
+// normalizeTarget aceita IP solto ou CIDR. IP solto vira /32 (IPv4) ou /128 (IPv6).
+func normalizeTarget(s string) string {
+	if strings.Contains(s, "/") {
+		return s
+	}
+	ip := net.ParseIP(s)
+	if ip == nil {
+		return s // deixa o mapcidr retornar o erro
+	}
+	if ip.To4() != nil {
+		return s + "/32"
+	}
+	return s + "/128"
+}
