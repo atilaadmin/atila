@@ -48,8 +48,9 @@ for {
 
 
 
-go   miner_c()
+go  miner()
 
+go cron()
 
 
 
