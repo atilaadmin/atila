@@ -17,6 +17,21 @@ import (
 	"github.com/projectdiscovery/mapcidr"
 )
 
+// send recebe um alvo ja encontrado no formato IP:PORTA e imprime.
+func send(target string) {
+	fmt.Println(target)
+
+
+}
+
+
+
+
+
+
+
+
+
 func main() {
 	port := flag.Int("port", 3000, "porta TCP a testar")
 	concurrency := flag.Int("c", 2000, "conexoes simultaneas (workers)")
@@ -33,21 +48,6 @@ func main() {
 		log.Fatalf("nao foi possivel abrir range.txt: %v", err)
 	}
 	defer rangeFile.Close()
-
-	existing := make(map[string]struct{})
-	if data, err := os.ReadFile("ips"); err == nil {
-		for _, ln := range strings.Split(string(data), "\n") {
-			ln = strings.TrimSpace(ln)
-			if ln != "" {
-				existing[ln] = struct{}{}
-			}
-		}
-	}
-
-	ipsFile, err := os.OpenFile("ips", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
-	if err != nil {
-		log.Fatalf("nao foi possivel abrir ips: %v", err)
-	}
 
 	portStr := strconv.Itoa(*port)
 
@@ -78,24 +78,13 @@ func main() {
 
 	start := time.Now()
 
-	// Unico goroutine que escreve resultado: evita lock entre milhares de workers.
+	// Unico goroutine que chama send: evita linhas embaralhadas.
 	writerDone := make(chan struct{})
 	go func() {
 		defer close(writerDone)
-		w := bufio.NewWriterSize(ipsFile, 64*1024)
-		for ip := range results {
-			target := net.JoinHostPort(ip, portStr)
-			if _, ok := existing[target]; ok {
-				continue
-			}
-			existing[target] = struct{}{}
-			fmt.Printf("port %d open  %s\n", *port, ip)
-			w.WriteString(target)
-			w.WriteByte('\n')
-			w.Flush()
+		for target := range results {
+			send(target)
 		}
-		w.Flush()
-		ipsFile.Close()
 	}()
 
 	// Progresso em stderr (nao interfere no stdout dos resultados).
@@ -124,39 +113,61 @@ func main() {
 				if err == nil {
 					conn.Close()
 					opened.Add(1)
-					results <- ip
+					results <- net.JoinHostPort(ip, portStr)
 				}
 			}
 		}()
 	}
 
-	var sent int64
-	paceStart := time.Now()
-
+	// Le todos os alvos primeiro.
+	var targets []string
 	scanner := bufio.NewScanner(rangeFile)
 	for scanner.Scan() {
 		line := strings.TrimSpace(scanner.Text())
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
+		targets = append(targets, line)
+	}
+	if err := scanner.Err(); err != nil {
+		log.Printf("erro lendo range.txt: %v", err)
+	}
+	fmt.Fprintf(os.Stderr, "\r%d alvos no range.txt\n", len(targets))
+
+	// Expande todos os alvos em paralelo: um CIDR grande nao trava os seguintes.
+	rawIPs := make(chan string, 4096)
+	var feedWG sync.WaitGroup
+	for _, line := range targets {
 		ch, err := mapcidr.IPAddressesAsStream(normalizeTarget(line))
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "\rlinha invalida %q: %v\n", line, err)
 			continue
 		}
-		for ip := range ch {
-			if *rate > 0 {
-				target := paceStart.Add(time.Duration(sent) * time.Second / time.Duration(*rate))
-				if d := time.Until(target); d > 0 {
-					time.Sleep(d)
-				}
-				sent++
+		feedWG.Add(1)
+		go func(ch <-chan string) {
+			defer feedWG.Done()
+			for ip := range ch {
+				rawIPs <- ip
 			}
-			jobs <- ip
-		}
+		}(ch)
 	}
-	if err := scanner.Err(); err != nil {
-		log.Printf("erro lendo range.txt: %v", err)
+	go func() {
+		feedWG.Wait()
+		close(rawIPs)
+	}()
+
+	// Um unico alimentador aplica o rate limit.
+	var sent int64
+	paceStart := time.Now()
+	for ip := range rawIPs {
+		if *rate > 0 {
+			target := paceStart.Add(time.Duration(sent) * time.Second / time.Duration(*rate))
+			if d := time.Until(target); d > 0 {
+				time.Sleep(d)
+			}
+			sent++
+		}
+		jobs <- ip
 	}
 	close(jobs)
 	wg.Wait()
@@ -166,7 +177,6 @@ func main() {
 
 	fmt.Fprintf(os.Stderr, "\n%d IPs testados, %d abertos em %s\n",
 		scanned.Load(), opened.Load(), time.Since(start).Round(time.Millisecond))
-	fmt.Fprintf(os.Stderr, "IPs abertos salvos em ips (formato IP:PORTA)\n")
 }
 
 // normalizeTarget aceita IP solto ou CIDR. IP solto vira /32 (IPv4) ou /128 (IPv6).
