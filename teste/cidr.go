@@ -19,7 +19,19 @@ import (
 
 // send recebe um alvo ja encontrado no formato IP:PORTA e imprime.
 func send(target string) {
-	fmt.Println(target)
+	
+
+
+fmt.Println(target)
+//send ips by agent python
+
+//conn ,  err_dial := net.Dial("tcp" , "127.0.0.1:3333")
+ 
+//if err_dial != nil { fmt.Println("agent py not listen") ; fmt.Println(err_dial ) ; os.Exit(0) }
+//ip := [] byte( target)
+//fmt.Println(ip)
+//go conn.Write( ip )
+
 
 
 }
