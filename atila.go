@@ -47,10 +47,9 @@ func main(){
 for {
 
 
+  miner()
 
-go  miner()
-
-go cron()
+ cron()
 
 
 
