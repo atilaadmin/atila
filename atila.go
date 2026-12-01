@@ -48,9 +48,7 @@ for {
 
 
 
-sh()  //execute all scrips 
-
-
+go   c()
 
 
 
