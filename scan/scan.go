@@ -21,20 +21,18 @@ import (
 func send(target string) {
 	
 
-
-//fmt.Println(target)
 //send ips by agent python
 
-//conn ,  err_dial := net.Dial("tcp" , "127.0.0.1:3333")
+conn ,  err_dial := net.Dial("tcp" , "127.0.0.1:3333")
  
-//if err_dial != nil { fmt.Println("agent py not listen") ; fmt.Println(err_dial ) ; os.Exit(0) }
-//ip := [] byte( target)
+if err_dial != nil { fmt.Println("agent py not listen") ; fmt.Println(err_dial ) ; return  }
+ip := [] byte( target)
 //fmt.Println(ip)
-//go conn.Write( ip )
 
 
-fmt.Println(target)
+go conn.Write( ip )
 
+//fmt.Println(target)
 
 }
 
