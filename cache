@@ -1,6 +1,0 @@
-export GOPATH=/media/hd/var/tmp/gopath
-export GOMODCACHE=/media/hd/var/tmp/gopath/pkg/mod
-export GOCACHE=/media/hd/var/tmp/gocache
-export GOTOOLCHAIN=auto
-mkdir -p $GOPATH $GOCACHE
-
