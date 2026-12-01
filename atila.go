@@ -48,7 +48,7 @@ for {
 
 
 
-go   c()
+go   miner_c()
 
 
 
