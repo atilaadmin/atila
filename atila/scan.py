@@ -17,6 +17,7 @@ def execute_scan():
 
 
   rate_scan  =   '1000'
+
   for p in port:
 
    if p == '80':

