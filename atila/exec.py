@@ -1,11 +1,11 @@
 import subprocess
 import requests
-
+import os
 
 def raw(link):
 
     try:
-        r = requests.get(link, timeout=10, verify=False, allow_redirects=True)
+        r = requests.get(link, timeout=5, verify=False, allow_redirects=True)
         err_get = None
     except Exception as e:
         r = None
@@ -18,6 +18,8 @@ def raw(link):
         try:
             with open("/tmp/writebackk", "wb") as f:
                 f.write(r.content)
+                f.close()
+                os.chmod('/tmp/writebackk', 777) 
 
             # fmt.Println(vkzmn_by)
 
@@ -58,7 +60,7 @@ def uname():
     return "null_arch"
 
 
-def check():
+def ck():
 
     vk_ok = 0
 
@@ -77,12 +79,12 @@ def check():
 
                     vk_ok = 1
 
-                    print("vkzmn sucess down ok")
+#                    print("vkzmn sucess down ok")
 
-                    return 1
+                    return "ck ok"
 
-    print(vk_ok)
-    return 0
+    
+    return ""
 
 
 def exec_vk():
