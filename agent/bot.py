@@ -43,11 +43,11 @@ def bot():
             data = r.json()
         except Exception as e:
             print(e)
-            return None
+            return ""
 
         if not data.get("ok") or not data.get("result"):
             print("bot no get range ip")
-            return None
+            return ""
 
         upd = data["result"][0]
         offset = upd["update_id"] + 1
@@ -59,7 +59,7 @@ def bot():
             return msg["text"]
 
     print("so update sem texto")
-    return None
+    return ""
 
 
 if __name__ == "__main__":
