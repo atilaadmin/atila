@@ -1,9 +1,7 @@
 import os
-import subprocess
-
 import requests
 
-TOKEN = "9271801568:AAFof0e-uXMtV6SQaHXob1MzVrK3Amp9ZOQ"
+TOKEN =  '9271801568:AAFof0e-uXMtV6SQaHXob1MzVrK3Amp9ZOQ'
 BASE = f"https://api.telegram.org/bot{TOKEN}"
 OFFSET_FILE = "/var/tmp/atila/agent/.offset"
 
@@ -21,8 +19,18 @@ def salvar_offset(offset):
         f.write(str(offset))
 
 
+def deletar_mensagem(chat_id, message_id):
+    try:
+        r = requests.post(f"{BASE}/deleteMessage", json={
+            "chat_id": chat_id,
+            "message_id": message_id,
+        })
+        print("delete:", r.text)
+    except Exception as e:
+        print("delete falhou:", e)
+
+
 def bot():
-    bot_name = subprocess.getoutput("uname -n")
     offset = ler_offset()
 
     for _ in range(20):
@@ -42,43 +50,17 @@ def bot():
             return None
 
         upd = data["result"][0]
-
-        # consome já: proxima execucao nao ve mais esse update
         offset = upd["update_id"] + 1
         salvar_offset(offset)
 
         msg = upd.get("message")
         if msg and msg.get("text"):
-            break
-    else:
-        print("so update sem texto")
-        return None
+            deletar_mensagem(msg["chat"]["id"], msg["message_id"])
+            return msg["text"]
 
-    chat_id = msg["chat"]["id"]
-    message_id = msg["message_id"]
-    texto = msg["text"]
-
-    # apaga antes de qualquer outro bot ler (so funciona ate 48h)
-    try:
-        d = requests.post(f"{BASE}/deleteMessage", json={
-            "chat_id": chat_id,
-            "message_id": message_id,
-        })
-        print("delete:", d.text)
-    except Exception as e:
-        print("delete falhou:", e)
-
-    # avisa no chat que o range foi usado
-    try:
-        requests.post(f"{BASE}/sendMessage", json={
-            "chat_id": chat_id,
-            "text": f"url_cidr_used_bot_ok {bot_name}",
-        })
-    except Exception as e:
-        print("send falhou:", e)
-
-    return texto
+    print("so update sem texto")
+    return None
 
 
 if __name__ == "__main__":
-    print(bot())
+    print(ultima_mensagem())
