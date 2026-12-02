@@ -28,8 +28,7 @@ def atender(conn, addr):
             ip = limpar(dados)
 
 
-            html(ip)
-
+            print(ip)
 
 
     except Exception as e:

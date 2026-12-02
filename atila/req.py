@@ -6,6 +6,8 @@ from cve import gitlab_shell
 from cve import gitea_shell
 from cve import react_shell
 
+from rce.livewire_rce   import  live_shell 
+
 
 
 
@@ -51,12 +53,16 @@ def html(url):
           gitea_shell()     
 
 
+   r = re.search('livewire/update',   resp.text)
+   if (r):
+     rr = re.search('Livewire',   resp.text)
+     if (rr):
+       rrr = re.search('</',   resp.text) 
+       if (rrr):
+          print('livewire   detected')
+          live_shell( url ) 
+           
 
 
 
-
-
-
-
-
-html('http://127.0.0.1:3000')
+html('http://127.0.0.1:8080')
