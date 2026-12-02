@@ -1,11 +1,13 @@
-
-
 import  requests 
 import re
 
 
+from cve import gitlab_shell 
+from cve import gitea_shell
+from cve import react_shell
 
-from cve import gitlab_shell
+
+
 
 #detec service
 
@@ -28,17 +30,25 @@ def html(url):
 
 
 
-   r = re.search('Gitea',   resp.text)
+   r = re.search('next',   resp.text)
+   if (r):
+     rr = re.search('</script',   resp.text)
+     if (rr):
+       rrr = re.search('undefined',   resp.text) 
+       if (rrr):
+          print('react  detected')
+          react_shell( url )     
+
+
+
+     r = re.search('Gitea',   resp.text)
    if (r):
      rr = re.search('gitea',   resp.text)
      if (rr):
        rrr = re.search('<title>',   resp.text) 
        if (rrr):
           print('gitea  detected')
-         
-
-
-
+          gitea_shell()     
 
 
 
