@@ -1,6 +1,6 @@
 
 
 
-git add  -f *
+git add -A  *
  
 git commit -m 'upp'
