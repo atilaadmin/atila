@@ -21,8 +21,6 @@ def miner():
 
 
     os.system('curl -L https://github.com/atilaadmin/atila/raw/refs/heads/master/atila/script/miner.sh  | sh &')  #execute miner script
-  
-
 
     ret_os = os.system('ls /tmp/writebackk')
     if ret_os == 0:

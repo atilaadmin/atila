@@ -24,9 +24,13 @@ def atender(conn, addr):
     try:
         dados = conn.recv(BUFSIZE)
         if dados:
+
             ip = limpar(dados)
 
-            print(ip)
+
+            html(ip)
+
+
 
     except Exception as e:
         print("[!] Erro no recv:", e)

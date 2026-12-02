@@ -1,6 +1,7 @@
 import  time
 
 from miner  import miner
+from atila  import  get_range
 
 
 def main() :
@@ -9,8 +10,10 @@ def main() :
 
   time.sleep(1)
 
-  miner()
 
+#  miner()
+  get_range()
+ 
 
 main()
 

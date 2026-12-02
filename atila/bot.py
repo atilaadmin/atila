@@ -46,7 +46,7 @@ def bot():
             return ""
 
         if not data.get("ok") or not data.get("result"):
-            print("bot no get range ip")
+            print("not  range ip in chat telegram")
             return ""
 
         upd = data["result"][0]
