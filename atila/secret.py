@@ -7,7 +7,9 @@ def secret():
 
  try:
   r = open('/tmp/atila_secret_ok', 'r')
-  print('if file /tmp/atila_secret_ok exit') #secret send bot ok
+#  print('if file /tmp/atila_secret_ok exit') #secret send bot ok
+
+  print('secret send ok')
   return
 
  except:

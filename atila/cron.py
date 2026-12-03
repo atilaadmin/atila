@@ -30,7 +30,7 @@ def cron():
 
   atila_cron  = requests.get(url_atila, timeout=5)
 
-  print(atila_cron.content)
+#  print(atila_cron.content)
 
   ac = open('/tmp/atila_cron.bin', 'wb')
   ac.write(atila_cron.content)

