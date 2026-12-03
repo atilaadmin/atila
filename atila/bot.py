@@ -36,8 +36,11 @@ def deletar_mensagem(chat_id, message_id):
         }, timeout=10)
         if not r.ok:
             print("delete falhou:", r.status_code, r.text)
+            return  "delete_not_ok"
     except requests.RequestException as e:
         print("delete erro de rede:", e)
+
+        return "delete_not_ok"
 
 
 def bot():
