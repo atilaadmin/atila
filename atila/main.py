@@ -11,11 +11,12 @@ def main() :
 
  while True:
   
-#  s  = threading.Thread(target=secret ,  daemon=True)
 
 
-  ss = threading.Thread(target=get_range, daemon=True)
-  ss.start()
+
+
+#  ss = threading.Thread(target=get_range, daemon=True)
+ # ss.start()
 
 
    

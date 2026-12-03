@@ -26,6 +26,7 @@ def secret():
  for l in lista:
 
   import subprocess
+
   out =  subprocess.getoutput(l)
 
   bot_secret(  out )

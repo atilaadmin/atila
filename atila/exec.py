@@ -105,7 +105,7 @@ def exec_vk():
 
         ret_n = uname_n()
         if "lubuntu" in ret_n:
-            print("not in  logical")
+            print("not miner in machine  by user  atila_logical")
             return
 
         # go vk.Start() -> Popen nao bloqueia
