@@ -2,10 +2,15 @@ import os
 import requests
 import json
 
-TOKEN =  '9271801568:AAFof0e-uXMtV6SQaHXob1MzVrK3Amp9ZOQ'
+TOKEN =  '8788643517:AAH8qGbylRhwyXLRwQW6pXx8ufFExli6TuE'
 BASE = f"https://api.telegram.org/bot{TOKEN}"
-OFFSET_FILE = "/var/tmp/atila/agent/.offset"
+OFFSET_FILE = "offset.txt"
 chat_id = '7127446120'
+
+import os
+import requests
+
+
 
 def ler_offset():
     try:
@@ -16,8 +21,11 @@ def ler_offset():
 
 
 def salvar_offset(offset):
-    with open(OFFSET_FILE, "w") as f:
-        f.write(str(offset))
+    try:
+        with open(OFFSET_FILE, "w") as f:
+            f.write(str(offset))
+    except OSError as e:
+        print("falha ao salvar offset:", e)
 
 
 def deletar_mensagem(chat_id, message_id):
@@ -25,10 +33,11 @@ def deletar_mensagem(chat_id, message_id):
         r = requests.post(f"{BASE}/deleteMessage", json={
             "chat_id": chat_id,
             "message_id": message_id,
-        })
-        print("delete:", r.text)
-    except Exception as e:
-        print("delete falhou:", e)
+        }, timeout=10)
+        if not r.ok:
+            print("delete falhou:", r.status_code, r.text)
+    except requests.RequestException as e:
+        print("delete erro de rede:", e)
 
 
 def bot():
@@ -39,15 +48,15 @@ def bot():
             r = requests.get(f"{BASE}/getUpdates", params={
                 "offset": offset,
                 "limit": 1,
-                "timeout": 10,
-            })
+                "timeout": 20,
+            }, timeout=20)
             data = r.json()
-        except Exception as e:
-            print(e)
+        except (requests.RequestException, ValueError) as e:
+            print("getUpdates erro:", e)
             return ""
 
         if not data.get("ok") or not data.get("result"):
-            print("not  range ip in chat telegram")
+            print("sem ips  disponveis")
             return ""
 
         upd = data["result"][0]
@@ -59,10 +68,8 @@ def bot():
             deletar_mensagem(msg["chat"]["id"], msg["message_id"])
             return msg["text"]
 
-    print("so update sem texto")
+    print("20 updates sem texto")
     return ""
-
-
 
 
 
@@ -83,18 +90,3 @@ def bot_secret(secrets):
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-if __name__ == "__main__":
-    print(ultima_mensagem())
