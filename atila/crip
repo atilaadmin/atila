@@ -1,6 +1,5 @@
-pyarmor pack --onefile main.py
 
-exit
-cd dist 
 
-mv main  atila
+
+python3 -m PyInstaller --onefile main.py --clean
+
