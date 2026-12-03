@@ -5,12 +5,21 @@ from atila  import  get_range
 from proc import proc
 from secret import secret
 from cron import cron
-
-
+from bot import bot_tgram
+from exec  import uname_n
 
 
 def main() :
    
+
+ machine_name = uname_n()
+ 
+ msg_to_bot = f'agent {machine_name} get_ip  now ...' 
+
+ bot_tgram(msg_to_bot)
+
+
+
 
  while True:
   

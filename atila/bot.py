@@ -82,13 +82,11 @@ def bot():
 
 
 
-def bot_secret(secrets):
+def bot_tgram(msg_to_bot):
 
-
-
-  print('enviando secrets')
+  print('enviando msg to bot')
    
-  json_data = { 'text': secrets,'chat_id': chat_id}  
+  json_data = { 'text': msg_to_bot,'chat_id': chat_id}  
   h = {'Content-Type': 'application/json'}
 
   r = requests.post(BASE + '/sendMessage', headers=h ,  json=json_data)
