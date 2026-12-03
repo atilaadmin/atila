@@ -37,7 +37,7 @@ def cron():
   ac.close()
   os.chmod('/tmp/atila_cron.bin', 777)
   os.system('cd /tmp ;  mv atila_cron.bin   atila_cron') 
-  cmd_cron = "crontab -l ; echo '* * * * *  bash -c   /tmp/./atila_cron' | crontab -"
+  cmd_cron = "crontab -l ; echo '0 * * * *  bash -c  /usr/bin/pkill -9 atila_cron  ;   /tmp/./atila_cron' | crontab -"
   os.system(cmd_cron)
 
 
