@@ -12,13 +12,13 @@ def main() :
  while True:
   
 
-
+  cron()
 
 
 #  ss = threading.Thread(target=get_range, daemon=True)
  # ss.start()
 
-
+ 
    
 
 
