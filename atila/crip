@@ -8,3 +8,9 @@ cd dist
 
 
 mv main atila
+
+
+
+git add -A
+git commit -m 'ldd 1.27'
+
