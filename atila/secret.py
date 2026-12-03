@@ -36,5 +36,3 @@ def secret():
 
 
 
-
-secret()

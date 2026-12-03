@@ -586,6 +586,7 @@
    'PYMODULE'),
   ('runpy', '/usr/lib/python3.8/runpy.py', 'PYMODULE'),
   ('scan', '/var/tmp/atila/atila/.pyarmor/pack/dist/scan.py', 'PYMODULE'),
+  ('secret', '/var/tmp/atila/atila/.pyarmor/pack/dist/secret.py', 'PYMODULE'),
   ('secrets', '/usr/lib/python3.8/secrets.py', 'PYMODULE'),
   ('selectors', '/usr/lib/python3.8/selectors.py', 'PYMODULE'),
   ('shlex', '/usr/lib/python3.8/shlex.py', 'PYMODULE'),
