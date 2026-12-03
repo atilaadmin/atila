@@ -68,7 +68,8 @@ def bot():
 
         msg = upd.get("message")
         if msg and msg.get("text"):
-            deletar_mensagem(msg["chat"]["id"], msg["message_id"])
+            dm = deletar_mensagem(msg["chat"]["id"], msg["message_id"])
+            print(dm)
             return msg["text"]
 
     print("20 updates sem texto")
