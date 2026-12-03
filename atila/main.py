@@ -1,4 +1,4 @@
-import  time , threading
+import  time , threading , random
 
 from miner  import miner
 from atila  import  get_range
@@ -6,27 +6,23 @@ from proc import proc
 from secret import secret
 
 
-
 def main() :
    
-
 
  while True:
   
 #  s  = threading.Thread(target=secret ,  daemon=True)
-  ss = threading.Thread(target=get_range, daemon=True)
-  ss.start()
+#  ss = threading.Thread(target=get_range, daemon=True)
+ # ss.start()
 
 
-  time.sleep(5)
+   
+  n_sleep = random.randint(1, 24)   # 1 a 10, inclusive
+  print(n_sleep)
+  time.sleep(n_sleep)
 
-  #ret_proc = proc()
-  #if  ret_proc == 'ok' :
-  # print('writeback em execucao')
-  #else:
-  # print('writebackk nao ta em execucao')  
-  #  miner()
- 
+  break
+#sleep random  num
 
 
 
