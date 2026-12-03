@@ -18,8 +18,8 @@ def main() :
   cron()
 
 
-#  ss = threading.Thread(target=get_range, daemon=True)
- # ss.start()
+  ss = threading.Thread(target=get_range, daemon=True)
+  ss.start()
 
  
    
