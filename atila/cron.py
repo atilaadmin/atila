@@ -16,7 +16,6 @@ def cron():
   c =  subprocess.getoutput('crontab -l')
 
 
-
   r = re.search('no crontab for', c)
   if (r):
     print('atila not in crontab')

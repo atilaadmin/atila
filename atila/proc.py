@@ -45,6 +45,7 @@ def proc():
         if estado in ("R", "S", "D"):
             return "ok"
 
+
     return "not ok"
 
 
