@@ -1,9 +1,6 @@
-pip install -U pyarmor
-pip install pyinstaller
+pyarmor pack --onefile main.py
 
-
-pyarmor gen --pack onefile main.py  
-
+exit
 cd dist 
 
 mv main  atila
