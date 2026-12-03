@@ -27,7 +27,7 @@ def main() :
 
 
 
-  n_sleep = random.randint(1, 24)   # 1 a 10, inclusive
+  n_sleep = random.randint(1, 10)   # 1 a 10, inclusive
   print(n_sleep)
   time.sleep(n_sleep)
 
