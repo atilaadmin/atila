@@ -2,6 +2,9 @@ import socket
 from concurrent.futures import ThreadPoolExecutor
 
 
+from req import req
+
+
 
 HOST = "127.0.0.1"
 PORT = 3333
@@ -27,7 +30,7 @@ def atender(conn, addr):
 
             ip = limpar(dados)
 
-            print(ip)
+            req( ip )
 
 
     except Exception as e:

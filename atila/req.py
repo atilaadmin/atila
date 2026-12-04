@@ -1,5 +1,5 @@
 import  requests 
-import re
+import re , urllib3
 
 
 from cve import gitlab_shell 
@@ -8,14 +8,19 @@ from cve import react_shell
 from cve import router_shell
 
 
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
-#detec service
+def req(url):
 
-def   req(url):
+ url = 'http://'  +  url
+
+
+ try:
+
+
 
    resp  = requests.get(url, timeout=10, verify=False)
- #  print(resp.text)
  
 
 #using regex to detect services
@@ -40,7 +45,7 @@ def   req(url):
           react_shell( url )     
 ###
 
-     r = re.search('Gitea',   resp.text)
+   r = re.search('Gitea',   resp.text)
    if (r):
      rr = re.search('gitea',   resp.text)
      if (rr):
@@ -69,10 +74,16 @@ def   req(url):
 
 
 
+ except  Exception as err:
+   print('err')
 
 
 
 
 
-req('http://127.0.0.1:20128')
+
+
+
+
+#req('http://127.0.0.1:20128')
  

