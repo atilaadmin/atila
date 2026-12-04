@@ -8,11 +8,12 @@ def execute_scan():
  
   port = [
 
-'80',
 '8080',
 '3000',
 '8000',
 '20128',
+'8000',
+'8787',
 ]
 
 
@@ -20,9 +21,5 @@ def execute_scan():
 
   for p in port:
 
-   if p == '80':
-
-    rate = '100' 
-
-   os.system(f"cd /tmp ; ./scan -c {rate}  -port {p}")
+   os.system(f"cd /tmp ; ./scan -c  {rate_scan}  -port {p}")
  

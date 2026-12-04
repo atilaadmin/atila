@@ -15,6 +15,10 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 def req(url):
  
 
+ if 'http' not in url:
+   
+      url = f'http://{url}'  
+    
 
  try:
 
@@ -77,10 +81,10 @@ def req(url):
 
     
  except  Exception as err:
-   print( err)
+   print(  'err')
 
 
 
 
-req('http://192.53.117.166:18080')
+#req('http://192.53.117.166:18080')
  

