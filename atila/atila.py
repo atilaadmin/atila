@@ -38,8 +38,8 @@ def get_range():
   
 
 
-     print('ip pra  scanear '  +  url_cidr)
-     return
+      print('ip pra  scanear '  +  url_cidr)
+#     return
 
      t1 = threading.Thread(target=execute_scan)
      t2 = threading.Thread(target=agent_bind)  #listen in port 3333  to recv ip  send by scan
