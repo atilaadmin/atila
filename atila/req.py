@@ -6,13 +6,14 @@ from cve import gitlab_shell
 from cve import react_shell
 from cve import router_shell
 
+from remote_read.exposed  import exposed_dir
+
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 def req(url):
-
- url = 'http://'  +  url
+ 
 
 
  try:
@@ -23,6 +24,21 @@ def req(url):
  
 
 #using regex to detect services
+
+
+
+   r = re.search('Directory',   resp.text)
+   if (r):
+     rr = re.search('listing',   resp.text)
+     if (rr):
+       rrr = re.search('<title>',   resp.text) 
+       if (rrr):
+          print('exposed dir  detected')
+          exposed_dir(url)
+          
+
+
+
    r = re.search('GitLab',   resp.text)
    if (r):
      rr = re.search('gitlab',   resp.text)
@@ -59,19 +75,12 @@ def req(url):
 
 
 
-
-
-
+    
  except  Exception as err:
-   print('err')
+   print( err)
 
 
 
 
-
-
-
-
-
-#req('http://127.0.0.1:20128')
+req('http://93.115.105.49:8001')
  
