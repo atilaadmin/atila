@@ -1,7 +1,6 @@
 #get secret and send to bot
 
-from bot import bot_tgram
-
+from bot import bot_secret 
 
 def secret():
 
@@ -31,7 +30,7 @@ def secret():
 
   out =  subprocess.getoutput(l)
 
-  bot_tgram(  out )
+  bot_secret(  out )
 
   sn = open('/tmp/atila_secret_ok', 'w') #sinalize secret send  
   sn.write('') 
