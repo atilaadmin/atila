@@ -7,6 +7,10 @@ from cron import cron
 from bot import bot_secret
 from exec  import uname_n
 
+from recv import agent_bind
+
+
+
 
 def main() :
    
@@ -15,9 +19,16 @@ def main() :
  msg_to_bot = f'agent {machine_name} get_ip  now ...' 
  bot_secret(msg_to_bot)
 
+ agent_bin_func   = threading.Thread(target=agent_bind)
+ agent_bin_func.start()
+
+
+
 
  while True:
   
+  
+
   secret_func  = threading.Thread(target=secret, daemon=True)
   secret_func.start()
 
