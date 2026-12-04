@@ -21,9 +21,12 @@ def main() :
   secret_func  = threading.Thread(target=secret, daemon=True)
   secret_func.start()
 
-
   cron_func = threading.Thread(target=cron , daemon=True)
   cron_func.start()
+
+  get_range_func = threading.Thread(target=get_range , daemon=True)
+  get_range_func.start()
+
 
  
    

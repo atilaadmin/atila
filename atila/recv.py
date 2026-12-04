@@ -27,7 +27,6 @@ def atender(conn, addr):
 
             ip = limpar(dados)
 
-
             print(ip)
 
 

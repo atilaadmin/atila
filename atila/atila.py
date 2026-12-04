@@ -16,11 +16,14 @@ def get_range():
   s =  open('/tmp/scan', 'r')
   print('scan  down ok')
     
+
  except:
    
+  #if not down scan  down curl
   os.system(f'curl -o /tmp/scan -L {url_scan}')  
   os.chmod('/tmp/scan', 777)
   return 
+
 
  try:
       
@@ -37,6 +40,7 @@ def get_range():
 
      print('ip pra  scanear '  +  url_cidr)
      return
+
      t1 = threading.Thread(target=execute_scan)
      t2 = threading.Thread(target=agent_bind)  #listen in port 3333  to recv ip  send by scan
      t1.start()
