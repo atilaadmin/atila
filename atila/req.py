@@ -3,7 +3,6 @@ import re , urllib3
 
 
 from cve import gitlab_shell 
-from cve import gitea_shell
 from cve import react_shell
 from cve import router_shell
 
@@ -44,18 +43,7 @@ def req(url):
           print('react  detected')
           react_shell( url )     
 ###
-
-   r = re.search('Gitea',   resp.text)
-   if (r):
-     rr = re.search('gitea',   resp.text)
-     if (rr):
-       rrr = re.search('<title>',   resp.text) 
-       if (rrr):
-          print('gitea  detected')
-          gitea_shell()     
-
-##
-   
+ 
 
    r = re.search('9Router',   resp.text)
    if (r):
