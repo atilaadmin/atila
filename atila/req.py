@@ -24,28 +24,22 @@ def req(url):
  port_10000 = re.search(':10000',  url)
 
  if port_10000:
-
    url = f'https://{url}'
-   print(url)  
+   
 
  else:
-
    url = f'http://{url}' 
    
 
  try:
 
-
-   print(url)
-   return 
-   resp  = requests.get(url, timeout=10, verify=False)
   
+   resp  = requests.get(url, timeout=10, verify=False)
+   print(resp.text)
+   return
    
   
 #using regex to detect services
-
-
-
    r = re.search('Directory',   resp.text)
    if (r):
      rr = re.search('listing',   resp.text)
