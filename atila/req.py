@@ -18,26 +18,40 @@ from remote_read.exposed  import exposed_dir
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-def req(url):
+def req(ip):
  
     
- port_10000 = re.search(':10000',  url)
+ port_10000 = re.search(':10000',  ip)
 
  if port_10000:
-   url = f'https://{url}'
+   url = f'https://{ip}'
    
 
  else:
-   url = f'http://{url}' 
+   url = f'http://{ip}' 
    
 
  try:
 
   
-   resp  = requests.get(url, timeout=10, verify=False)
+   h = {'Host': '{ip}' }
+
+   resp  = requests.get(url, heders=h, timeout=3, verify=False)
+
+   print(resp.text)
+
+   print(url)
    
+   return   
    
   
+
+
+
+
+
+
+
 #using regex to detect services
    r = re.search('Directory',   resp.text)
    if (r):

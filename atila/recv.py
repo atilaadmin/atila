@@ -19,8 +19,7 @@ def atender(conn, addr):
                 continue
 
 
-            req(ip) 
-
+            req(ip)
 
             # processa o alvo aqui
     except Exception as e:

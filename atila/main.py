@@ -23,9 +23,10 @@ def main() :
 
 
           
- execute_scan_func   = threading.Thread(target=execute_scan)
- execute_scan_func.start()
- 
+# execute_scan_func   = threading.Thread(target=execute_scan)
+ #execute_scan_func.start()
+ execute_scan()
+
 
 
  while True:
