@@ -22,7 +22,9 @@ def main() :
  agent_bin_func.start()
 
 
- execute_scan()
+          
+ execute_scan_func   = threading.Thread(target=execute_scan)
+ execute_scan_func.start()
  
 
 
@@ -30,8 +32,8 @@ def main() :
   
   
 
- # secret_func  = threading.Thread(target=secret, daemon=True)
-  #secret_func.start()
+  secret_func  = threading.Thread(target=secret, daemon=True)
+  secret_func.start()
 
  # cron_func = threading.Thread(target=cron , daemon=True)
 #  cron_func.start()

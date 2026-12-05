@@ -20,7 +20,6 @@
   ('_threading_local', '/usr/lib/python3.8/_threading_local.py', 'PYMODULE'),
   ('argparse', '/usr/lib/python3.8/argparse.py', 'PYMODULE'),
   ('ast', '/usr/lib/python3.8/ast.py', 'PYMODULE'),
-  ('atila', '/var/tmp/atila/atila/atila.py', 'PYMODULE'),
   ('base64', '/usr/lib/python3.8/base64.py', 'PYMODULE'),
   ('bisect', '/usr/lib/python3.8/bisect.py', 'PYMODULE'),
   ('bot', '/var/tmp/atila/atila/bot.py', 'PYMODULE'),
