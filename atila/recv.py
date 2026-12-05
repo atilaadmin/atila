@@ -19,6 +19,7 @@ def atender(conn, addr):
                 continue
 
 
+#            print(ip)
             req(ip)
 
             # processa o alvo aqui

@@ -34,14 +34,10 @@ def req(ip):
  try:
 
   
-   h = {'Host': '{ip}' }
 
-   resp  = requests.get(url, heders=h, timeout=3, verify=False)
+   resp  = requests.get(url, timeout=5, verify=False)
 
-   print(resp.text)
-
-   print(url)
-   
+  
    return   
    
   
@@ -150,8 +146,7 @@ def req(ip):
 
 
  except  Exception as err:
-   return
-
+   print(err)
 
 
 #req('127.0.0.1:8081')

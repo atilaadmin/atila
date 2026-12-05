@@ -75,7 +75,7 @@ def execute_scan():
             os.chmod(SCAN_PATH, 0o777)
             code, out = rodar_scan(p)
         
-        os.system('cd /tmp ; ./scan  -c 1000')  
+        os.system('cd /tmp ; ./scan ')  
 
 
  
