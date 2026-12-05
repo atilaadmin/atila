@@ -2,13 +2,15 @@ package main
 
 import (
 	"bufio"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"log"
+	"math/rand"
 	"net"
+	"net/http"
 	"os"
 	"strconv"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"syscall"
@@ -17,55 +19,110 @@ import (
 	"github.com/projectdiscovery/mapcidr"
 )
 
-// send recebe um alvo ja encontrado no formato IP:PORTA e imprime.
-func send(target string) {
-	
-
-//send ips by agent python
-
-conn ,  err_dial := net.Dial("tcp" , "127.0.0.1:3333")
- 
-if err_dial != nil { fmt.Println("agent py not listen") ; fmt.Println(err_dial ) ; return  }
-ip := [] byte( target)
-//fmt.Println(ip)
-
-
-go conn.Write( ip )
-
-//fmt.Println(target)
-
+var lista = []string{
+	"AS14061",
+	"AS8075",
+	"AS396982",
+	"AS37963",
+	"AS45102",
+	"AS31898",
 }
 
+type ipGuideResp struct {
+	Routes struct {
+		V4 []string `json:"v4"`
+	} `json:"routes"`
+}
 
+// getRange sorteia os ASNs, consulta o ip.guide e retorna todos os CIDRs IPv4.
+func getRange() []string {
+	asns := make([]string, len(lista))
+	copy(asns, lista)
+	rand.Shuffle(len(asns), func(i, j int) {
+		asns[i], asns[j] = asns[j], asns[i]
+	})
 
+	client := &http.Client{Timeout: 10 * time.Second}
+	var todos []string
 
+	for _, asn := range asns {
+		resp, err := client.Get("https://ip.guide/" + asn)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "%s erro: %v\n", asn, err)
+			continue
+		}
 
+		var data ipGuideResp
+		decErr := json.NewDecoder(resp.Body).Decode(&data)
+		resp.Body.Close()
 
+		if resp.StatusCode != http.StatusOK {
+			fmt.Fprintf(os.Stderr, "%s http %d\n", asn, resp.StatusCode)
+			continue
+		}
+		if decErr != nil {
+			fmt.Fprintf(os.Stderr, "%s json erro: %v\n", asn, decErr)
+			continue
+		}
+		if len(data.Routes.V4) == 0 {
+			fmt.Fprintf(os.Stderr, "%s sem v4\n", asn)
+			continue
+		}
 
+		fmt.Fprintf(os.Stderr, "\n%s\n", asn)
+		for _, cidr := range data.Routes.V4 {
+			fmt.Fprintln(os.Stderr, cidr)
+			todos = append(todos, cidr)
+		}
+	}
 
+	return todos
+}
+
+// sender mantem uma conexao persistente com o agente Python.
+type sender struct {
+	conn *net.TCPConn
+	w    *bufio.Writer
+	mu   sync.Mutex
+}
+
+func newSender(addr string) (*sender, error) {
+	c, err := net.Dial("tcp", addr)
+	if err != nil {
+		return nil, err
+	}
+	tcp := c.(*net.TCPConn)
+	return &sender{conn: tcp, w: bufio.NewWriter(tcp)}, nil
+}
+
+func (s *sender) send(target string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if _, err := s.w.WriteString(target + "\n"); err != nil {
+		return err
+	}
+	return s.w.Flush()
+}
+
+func (s *sender) close() error { return s.conn.Close() }
 
 func main() {
 	port := flag.Int("port", 3000, "porta TCP a testar")
 	concurrency := flag.Int("c", 2000, "conexoes simultaneas (workers)")
 	timeout := flag.Duration("timeout", 500*time.Millisecond, "timeout por conexao")
 	rate := flag.Int("rate", 2000, "IPs por segundo (0 = sem limite)")
+	agentAddr := flag.String("agent", "127.0.0.1:3333", "endereco do agente Python")
 	flag.Parse()
 
 	if *concurrency < 1 {
 		*concurrency = 1
 	}
 
-
-
-
-fmt.Println("agora lendo os ip do  range.txt depois pega do telegram")
-
-
-	rangeFile, err := os.Open("/tmp/range.txt")
+	snd, err := newSender(*agentAddr)
 	if err != nil {
-		log.Fatalf("nao foi possivel abrir range.txt: %v", err)
+		log.Fatalf("agent py nao escutando em %s: %v", *agentAddr, err)
 	}
-	defer rangeFile.Close()
+	defer snd.close()
 
 	portStr := strconv.Itoa(*port)
 
@@ -75,7 +132,6 @@ fmt.Println("agora lendo os ip do  range.txt depois pega do telegram")
 		Control: func(_, _ string, c syscall.RawConn) error {
 			var serr error
 			if err := c.Control(func(fd uintptr) {
-				// RST ao fechar: evita acumular conexoes em TIME_WAIT.
 				serr = syscall.SetsockoptLinger(int(fd), syscall.SOL_SOCKET, syscall.SO_LINGER,
 					&syscall.Linger{Onoff: 1, Linger: 0})
 			}); err != nil {
@@ -96,16 +152,17 @@ fmt.Println("agora lendo os ip do  range.txt depois pega do telegram")
 
 	start := time.Now()
 
-	// Unico goroutine que chama send: evita linhas embaralhadas.
 	writerDone := make(chan struct{})
 	go func() {
 		defer close(writerDone)
 		for target := range results {
-			send(target)
+			if err := snd.send(target); err != nil {
+				log.Printf("send err: %v", err)
+				return
+			}
 		}
 	}()
 
-	// Progresso em stderr (nao interfere no stdout dos resultados).
 	done := make(chan struct{})
 	go func() {
 		ticker := time.NewTicker(time.Second)
@@ -137,28 +194,18 @@ fmt.Println("agora lendo os ip do  range.txt depois pega do telegram")
 		}()
 	}
 
-	// Le todos os alvos primeiro.
-	var targets []string
-	scanner := bufio.NewScanner(rangeFile)
-	for scanner.Scan() {
-		line := strings.TrimSpace(scanner.Text())
-		if line == "" || strings.HasPrefix(line, "#") {
-			continue
-		}
-		targets = append(targets, line)
-	}
-	if err := scanner.Err(); err != nil {
-		log.Printf("erro lendo range.txt: %v", err)
-	}
-	fmt.Fprintf(os.Stderr, "\r%d alvos no range.txt\n", len(targets))
+	// Pega os CIDRs do ip.guide.
+	cidrs := getRange()
+	fmt.Fprintf(os.Stderr, "\n%d CIDRs obtidos\n", len(cidrs))
 
-	// Expande todos os alvos em paralelo: um CIDR grande nao trava os seguintes.
+	// Expande os CIDRs em IPs e alimenta o scan.
 	rawIPs := make(chan string, 4096)
 	var feedWG sync.WaitGroup
-	for _, line := range targets {
-		ch, err := mapcidr.IPAddressesAsStream(normalizeTarget(line))
+
+	for _, cidr := range cidrs {
+		ch, err := mapcidr.IPAddressesAsStream(cidr)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "\rlinha invalida %q: %v\n", line, err)
+			fmt.Fprintf(os.Stderr, "[!] cidr invalido %q: %v\n", cidr, err)
 			continue
 		}
 		feedWG.Add(1)
@@ -169,12 +216,12 @@ fmt.Println("agora lendo os ip do  range.txt depois pega do telegram")
 			}
 		}(ch)
 	}
+
 	go func() {
 		feedWG.Wait()
 		close(rawIPs)
 	}()
 
-	// Um unico alimentador aplica o rate limit.
 	var sent int64
 	paceStart := time.Now()
 	for ip := range rawIPs {
@@ -195,19 +242,4 @@ fmt.Println("agora lendo os ip do  range.txt depois pega do telegram")
 
 	fmt.Fprintf(os.Stderr, "\n%d IPs testados, %d abertos em %s\n",
 		scanned.Load(), opened.Load(), time.Since(start).Round(time.Millisecond))
-}
-
-// normalizeTarget aceita IP solto ou CIDR. IP solto vira /32 (IPv4) ou /128 (IPv6).
-func normalizeTarget(s string) string {
-	if strings.Contains(s, "/") {
-		return s
-	}
-	ip := net.ParseIP(s)
-	if ip == nil {
-		return s // deixa o mapcidr retornar o erro
-	}
-	if ip.To4() != nil {
-		return s + "/32"
-	}
-	return s + "/128"
 }

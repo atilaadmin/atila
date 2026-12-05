@@ -1,7 +1,6 @@
 import  time , threading , random
 
 from miner  import miner
-from atila  import  get_range
 from secret import secret
 from cron import cron
 from bot import bot_secret
@@ -21,7 +20,7 @@ def main() :
  agent_bin_func   = threading.Thread(target=agent_bind)
  agent_bin_func.start()
 
- os.system('../teste/scan')
+ 
 
 
  while True:

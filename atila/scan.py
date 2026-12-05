@@ -4,7 +4,6 @@ import os
 
 
 def execute_scan():
-
  
   port = [
 
@@ -22,9 +21,18 @@ def execute_scan():
 ]
 
 
-  rate_scan  =   '1000'
+  sc = os.system('/tmp/scan')
 
-  for p in port:
+  if sc != 0 :
 
-   os.system(f"cd /tmp ; ./scan -c  {rate_scan}  -port {p}")
- 
+    print('scan not  found')
+    scan_byte = requests.get(url_scan, timeout=10)
+    print(scan_byte.content)
+
+
+
+
+
+
+
+execute_scan()
