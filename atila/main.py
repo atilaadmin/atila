@@ -5,6 +5,7 @@ from secret import secret
 from cron import cron
 from bot import bot_secret
 from exec  import uname_n
+from scan  import execute_scan
 
 from recv import agent_bind
 
@@ -20,6 +21,8 @@ def main() :
  agent_bin_func   = threading.Thread(target=agent_bind)
  agent_bin_func.start()
 
+
+ execute_scan()
  
 
 

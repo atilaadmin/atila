@@ -36,10 +36,11 @@ def req(url):
  try:
 
 
-  
+   print(url)
+   return 
    resp  = requests.get(url, timeout=10, verify=False)
-   print(resp.text)
-   return
+  
+   
   
 #using regex to detect services
 
