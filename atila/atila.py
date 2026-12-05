@@ -20,8 +20,8 @@ def get_range():
  except:
    
   #if not down scan  down curl
-  os.system(f'curl -o /tmp/scan -L {url_scan}')  
-  os.chmod('/tmp/scan', 777)
+  os.system(f'curl -o /tmp/scan -L {url_scan} ;  chmod  +x /tmp/scan')  
+  os.system('chmod 777  /tmp/scan')
   return 
 
 
