@@ -1,0 +1,38 @@
+version: '2'
+services:
+  web:
+    image: vulhub/mongo-express:0.53.0
+    depends_on:
+      - mongo
+    ports:
+      - "8081:8081"
+  mongo:
+    image: mongo:3.4
+  webmin:
+    image: vulhub/webmin:1.910
+    ports:
+      - "10000:10000"
+  solr:
+    image: vulhub/solr:8.2.0
+    ports:
+      - "8983:8983"
+      - "5005:5005"
+  drupal:
+    image: vulhub/drupal:8.5.0
+    ports:
+      - "8080:80"
+  langflow:
+    image: vulhub/langflow:1.8.1
+    ports:
+      - "7860:7860"
+    environment:
+      - LANGFLOW_HOST=0.0.0.0
+      - LANGFLOW_AUTO_LOGIN=false
+      - LANGFLOW_SUPERUSER=administrator
+      - LANGFLOW_SUPERUSER_PASSWORD=vulhub
+      - LANGFLOW_LOAD_FLOWS_PATH=/app/flows
+      - DO_NOT_TRACK=true
+  marimo:
+    build: ./marimo
+    ports:
+      - "2718:2718"

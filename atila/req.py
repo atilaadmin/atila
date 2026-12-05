@@ -5,6 +5,13 @@ import re , urllib3
 from cve import gitlab_shell 
 from cve import react_shell
 from cve import router_shell
+from cve import drupal_shell
+from cve import  solr_shell
+
+
+
+
+
 
 from remote_read.exposed  import exposed_dir
 
@@ -25,7 +32,7 @@ def req(url):
 
 
    resp  = requests.get(url, timeout=10, verify=False)
- 
+   
 
 #using regex to detect services
 
@@ -74,17 +81,45 @@ def req(url):
           print('9router   detected')
 
           router_shell( url )
+        
 
-          
+   r = re.search('drupal',   resp.text)
+   if (r):
+     rr = re.search('Drupal',   resp.text)
+     if (rr):
+       rrr = re.search('<title>',   resp.text) 
+       if (rrr):
+          print('drupal   detected')
+          drupal_shell( url )
 
 
+
+   r = re.search('<title>Solr Admin</title>',   resp.text)
+   if (r):
+     rr = re.search('apache',   resp.text)
+     if (rr):
+       rrr = re.search('java',   resp.text) 
+       if (rrr):
+          print('apache solr   detected')
+          solr_shell( url )
+
+
+
+
+
+
+
+
+
+        
 
     
+
+
  except  Exception as err:
-   print(  'err')
+   print(  'err', err)
 
 
 
-
-#req('http://192.53.117.166:18080')
+req('http://127.0.0.1:8983')
  
