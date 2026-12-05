@@ -35,11 +35,12 @@ def req(ip):
 
   
 
+   
    resp  = requests.get(url, timeout=5, verify=False)
 
   
-   return   
-   
+   print(resp.text)
+   return
   
 
 
