@@ -1,41 +1,32 @@
 import socket
 from concurrent.futures import ThreadPoolExecutor
 
-
 from req import req
-
-
 
 HOST = "127.0.0.1"
 PORT = 3333
-BUFSIZE =  64
 MAX_WORKERS = 10
-
-
 
 pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
 
 
-def limpar(dados):
-    texto = dados.decode("utf-8", errors="replace")
-    for c in ("\n", "\r", "\t"):
-        texto = texto.replace(c, "")
-    return texto.strip()
-
-
 def atender(conn, addr):
+    f = conn.makefile("r")
     try:
-        dados = conn.recv(BUFSIZE)
-        if dados:
-
-            ip = limpar(dados)
-
-            req( ip )
+        for linha in f:
+            ip = linha.strip()
+            if not ip:
+                continue
 
 
+            req(ip) 
+
+
+            # processa o alvo aqui
     except Exception as e:
         print("[!] Erro no recv:", e)
     finally:
+        f.close()
         conn.close()
 
 
@@ -68,11 +59,6 @@ def agent_bind():
     finally:
         pool.shutdown(wait=True)
         servidor.close()
-
-
-if __name__ == "__main__":
-    main()
-
 
 
 

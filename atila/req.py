@@ -36,7 +36,8 @@ def req(url):
  try:
 
 
-
+   print(url)
+   return
    resp  = requests.get(url, timeout=10, verify=False)
   
 #using regex to detect services
@@ -144,5 +145,5 @@ def req(url):
 
 
 
-req('127.0.0.1:8081')
+#req('127.0.0.1:8081')
  

