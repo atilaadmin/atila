@@ -6,8 +6,9 @@ from cve import gitlab_shell
 from cve import react_shell
 from cve import router_shell
 from cve import drupal_shell
-from cve import  solr_shell
-
+from cve import solr_shell
+from cve import webmin_shell 
+from cve import mongo_shell
 
 
 
@@ -15,25 +16,29 @@ from cve import  solr_shell
 
 from remote_read.exposed  import exposed_dir
 
-
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
 
 def req(url):
  
-
- if 'http' not in url:
-   
-      url = f'http://{url}'  
     
+ port_10000 = re.search(':10000',  url)
+
+ if port_10000:
+
+   url = f'https://{url}'
+   print(url)  
+
+ else:
+
+   url = f'http://{url}' 
+   
 
  try:
 
 
 
    resp  = requests.get(url, timeout=10, verify=False)
-   
-
+  
 #using regex to detect services
 
 
@@ -48,7 +53,7 @@ def req(url):
           exposed_dir(url)
           
 
-
+###
 
    r = re.search('GitLab',   resp.text)
    if (r):
@@ -82,7 +87,7 @@ def req(url):
 
           router_shell( url )
         
-
+###
    r = re.search('drupal',   resp.text)
    if (r):
      rr = re.search('Drupal',   resp.text)
@@ -93,7 +98,7 @@ def req(url):
           drupal_shell( url )
 
 
-
+###
    r = re.search('<title>Solr Admin</title>',   resp.text)
    if (r):
      rr = re.search('apache',   resp.text)
@@ -102,13 +107,31 @@ def req(url):
        if (rrr):
           print('apache solr   detected')
           solr_shell( url )
+###
+
+
+   r = re.search('Webmin',   resp.text)
+   if (r):
+     rr = re.search('<title>',   resp.text)
+     if (rr):
+       rrr = re.search('webmin',   resp.text) 
+       if (rrr):
+          print('webmin   detected')
+          webmin_shell(url)
 
 
 
+###
 
-
-
-
+   r = re.search('mongo-express',   resp.text)
+   if (r):
+     rr = re.search('<title>',   resp.text)
+     if (rr):
+       rrr = re.search('</',   resp.text) 
+       if (rrr):
+          print('mongo express  detected')
+          mongo_shell(url)
+      
 
 
         
@@ -121,5 +144,5 @@ def req(url):
 
 
 
-req('http://127.0.0.1:8983')
+req('127.0.0.1:8081')
  

