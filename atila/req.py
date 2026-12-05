@@ -22,9 +22,20 @@ def req(ip):
  
     
  port_10000 = re.search(':10000',  ip)
-
  if port_10000:
    url = f'https://{ip}'
+
+
+ port_443  = re.search(':443',  ip)
+ if port_443:
+    url = f'https://{ip}'
+
+
+
+
+
+
+
    
 
  else:
@@ -36,11 +47,10 @@ def req(ip):
   
 
    
-   resp  = requests.get(url, timeout=5, verify=False)
+   resp  = requests.get(url, timeout=10, verify=False)
 
   
-   print(resp.text)
-   return
+  
   
 
 
@@ -147,8 +157,8 @@ def req(ip):
 
 
  except  Exception as err:
-   print(err)
-
+#   print(err)
+    return
 
 #req('127.0.0.1:8081')
  

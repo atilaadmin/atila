@@ -4,7 +4,16 @@ import subprocess
 URL_SCAN = 'https://github.com/atilaadmin/atila/raw/refs/heads/master/scan/scan'
 SCAN_PATH = '/tmp/scan'
 
-PORTS = ['8080' , '10000']
+PORTS = [
+
+'443',
+'80',
+'3000' ,
+'10000' ,
+'8080',
+'3000',
+
+]
 
 
 def baixar_scan():
@@ -17,7 +26,7 @@ def baixar_scan():
 def rodar_scan(porta):
     try:
         ret = subprocess.run(
-            [SCAN_PATH,   '-port', porta ,  '-rate','0' , '-c', '100'],
+            [SCAN_PATH,   '-port', porta ,  '-rate','0' , '-c', '1000'],
             capture_output=True, text=True, timeout=30,
         )
         return ret.returncode, ret.stdout + ret.stderr
