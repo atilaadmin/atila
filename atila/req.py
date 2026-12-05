@@ -35,8 +35,7 @@ def req(url):
 
   
    resp  = requests.get(url, timeout=10, verify=False)
-   print(resp.text)
-   return
+   
    
   
 #using regex to detect services
@@ -137,7 +136,7 @@ def req(url):
 
 
  except  Exception as err:
-   print(  'err', err)
+   return
 
 
 

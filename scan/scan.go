@@ -20,12 +20,9 @@ import (
 )
 
 var lista = []string{
-	"AS14061",
-	"AS8075",
-	"AS396982",
-	"AS37963",
-	"AS45102",
-	"AS31898",
+	"AS16509",
+
+
 }
 
 type ipGuideResp struct {
